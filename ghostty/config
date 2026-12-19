@@ -1,5 +1,5 @@
 # Theme
-theme = Builtin Dark
+theme = Gruvbox Dark
 
 # Transparency
 background-opacity = 0.75

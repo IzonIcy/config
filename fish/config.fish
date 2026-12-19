@@ -9,7 +9,7 @@ if test -d "$HOME/.local/bin"
     fish_add_path --global "$HOME/.local/bin"
 end
 
-set -gx BAT_THEME ansi
+set -gx BAT_THEME gruvbox-dark
 
 if status is-interactive
     if set -q FISH_STARTUP_TIMER

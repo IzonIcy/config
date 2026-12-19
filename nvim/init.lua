@@ -38,11 +38,11 @@ require("lazy").setup({
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 		config = function()
 			local theme_file = vim.fn.stdpath("config") .. "/lua/config/saved_theme"
-			local lualine_theme = "catppuccin-nvim"
+			local lualine_theme = "gruvbox"
 			local file = io.open(theme_file, "r")
 			if file then
 				file:read("*l") -- skip colorscheme line
-				lualine_theme = file:read("*l") or "catppuccin-nvim"
+				lualine_theme = file:read("*l") or "gruvbox"
 				file:close()
 			end
 			require("plugins.lualine").setup(lualine_theme)

@@ -24,7 +24,7 @@ exec fish
 | **gh**        | `gh/config.yml`            | GitHub CLI preferences and aliases                  |
 | **herdr**     | `herdr/`                   | Terminal workspace manager and plugins              |
 | **karabiner** | `karabiner/karabiner.json` | Key remapping (Caps Lock as Esc / Ctrl)             |
-| **ghostty**   | `ghostty/config`           | Terminal (default colors, ligatures, splits)        |
+| **ghostty**   | `ghostty/config`           | Terminal (Gruvbox Dark, ligatures, splits)          |
 | **macos**     | `macos/defaults.sh`        | System defaults applied by `--apply-defaults`       |
 | **mole**      | `mole/`                    | Cleanup lists                                       |
 | **opencode**  | `opencode/`                | Agent, skill, MCP, and formatter configuration      |
@@ -34,6 +34,14 @@ exec fish
 | **mise**      | `mise/config.toml`         | Tool versions (node, bun, rust, python)             |
 | **nvim**      | `nvim/`                    | Separately owned Neovim configuration               |
 | **zsh**       | `zsh/.zshrc`               | Login shell (p10k, fzf, atuin, zoxide, mise)        |
+
+## Theme
+
+Every app that takes a theme is set to Gruvbox Dark, using the standard palette
+from [morhetz/gruvbox](https://github.com/morhetz/gruvbox): ghostty, btop,
+fastfetch, spicetify, nvim, opencode, delta, and bat. Tools that draw with
+terminal colors, such as eza, fzf, and the fish prompt, pick up the same palette
+from Ghostty.
 
 ## Requirements
 

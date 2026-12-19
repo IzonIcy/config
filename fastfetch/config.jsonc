@@ -10,6 +10,11 @@
   },
   "display": {
     "separator": " ",
+    "color": {
+      "keys": "#fabd2f",
+      "title": "#8ec07c",
+      "separator": "#928374",
+    },
   },
   "modules": [
     "break",
