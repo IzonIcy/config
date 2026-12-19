@@ -39,11 +39,6 @@ opencode/maya-scripts/
 
 # Logs & app session state
 *.log
-herdr/session.json
-# Session snapshots are regenerated on launch and the agent socket is a symlink
-# into a per-boot launchd dir, so it dangles whenever herdr isn't running.
-herdr/session-snapshots/
-herdr/*.sock*
 
 # Spicetify downloaded artifacts (marketplace installs)
 spicetify/CustomApps/marketplace*
@@ -87,7 +82,7 @@ opencode/skills/*
 vite-plus/
 
 # Pre-v2 opencode snapshot, kept as a local rollback. 61MB of node_modules plus
-# live Homebrew tap-trust state and atuin config that XDG_CONFIG_HOME points at.
+# live Homebrew tap-trust state that XDG_CONFIG_HOME points at.
 opencode-v1/
 
 # Remote desktop setup backup. Carries a 41MB installer plus the machine's
