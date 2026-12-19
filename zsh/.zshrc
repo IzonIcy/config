@@ -1,6 +1,6 @@
 # =======================================
 # Clean .zshrc — Powerlevel10k (no Oh My Zsh)
-# + atuin, zoxide, fzf, mise, direnv
+# + zoxide, fzf, mise, direnv
 # =======================================
 
 # 1️⃣ PATH (deduplicated)
@@ -21,39 +21,34 @@ fi
 source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-# 4️⃣ Atuin — shell history sync + better Ctrl+r
-if command -v atuin &>/dev/null; then
-  eval "$(atuin init zsh)"
-fi
-
-# 5️⃣ Zoxide — smarter cd
+# 4️⃣ Zoxide — smarter cd
 eval "$(zoxide init zsh)"
 
-# 6️⃣ FZF — keybindings (Ctrl+r history, Ctrl+t files, Alt+c dirs)
+# 5️⃣ FZF — keybindings (Ctrl+r history, Ctrl+t files, Alt+c dirs)
 eval "$(fzf --zsh)"
 
-# 7️⃣ Direnv — per-project env
+# 6️⃣ Direnv — per-project env
 command -v direnv &>/dev/null && eval "$(direnv hook zsh)"
 
-# 8️⃣ Mise — version manager (shims before Homebrew)
+# 7️⃣ Mise — version manager (shims before Homebrew)
 export PATH="$HOME/.local/share/mise/shims:$PATH"
 
-# 9️⃣ Zsh plugins (Homebrew-native, no omz)
+# 8️⃣ Zsh plugins (Homebrew-native, no omz)
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 source /opt/homebrew/opt/zsh-vi-mode/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh
 
-# 🔟 History
+# 9️⃣ History
 HISTSIZE=100000
 SAVEHIST=100000
 setopt SHARE_HISTORY APPEND_HISTORY HIST_IGNORE_ALL_DUPS HIST_FIND_NO_DUPS
 
-# 1️⃣1️⃣ Completion
+# 🔟 Completion
 autoload -Uz compinit && compinit
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
-# 1️⃣2️⃣ Aliases
+# 1️⃣1️⃣ Aliases
 alias ll="eza --long --all --icons=always --group-directories-first"
 alias ls="eza --icons=always"
 alias cat="bat --theme=gruvbox-dark"

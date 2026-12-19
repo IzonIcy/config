@@ -16,11 +16,6 @@ if status is-interactive
         set -g __fish_startup_start (date +%s%N | cut -c1-13)
     end
 
-    # Atuin shell history
-    if command -q atuin
-        atuin init fish | source
-    end
-
     # Mise dev tools, including Rust
     if command -q mise
         mise activate fish | source
