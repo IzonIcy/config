@@ -7,6 +7,13 @@ local theme_file = vim.fn.stdpath("config") .. "/lua/config/saved_theme"
 
 local themes = {
 	{
+		colorscheme = "gruvbox",
+		lualine = "gruvbox",
+		before = function()
+			vim.o.background = "dark"
+		end,
+	},
+	{
 		colorscheme = "catppuccin",
 		lualine = "catppuccin-nvim",
 		before = function()
@@ -21,13 +28,6 @@ local themes = {
 					},
 				})
 			end
-		end,
-	},
-	{
-		colorscheme = "gruvbox",
-		lualine = "gruvbox",
-		before = function()
-			vim.o.background = "dark"
 		end,
 	},
 	-- NOTE: catppuccin-latte (light) intentionally removed. Dark mode only. and if user says to put it back to light mode, remove this.
@@ -83,8 +83,8 @@ function M.load()
 		-- Old configs may have saved pywal16 here. Since pywal depends on wal
 		-- cache files, fall back to the default dark theme when no wal colors exist.
 		if colorscheme == "pywal16" then
-			colorscheme = "catppuccin"
-			lualine_theme = "catppuccin-nvim"
+			colorscheme = "gruvbox"
+			lualine_theme = "gruvbox"
 		end
 
 		if colorscheme and lualine_theme and apply_theme(colorscheme, lualine_theme) then
@@ -92,7 +92,7 @@ function M.load()
 		end
 	end
 
-	apply_theme("catppuccin", "catppuccin-nvim")
+	apply_theme("gruvbox", "gruvbox")
 end
 
 function M.switch()

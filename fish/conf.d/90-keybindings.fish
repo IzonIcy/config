@@ -4,15 +4,13 @@
 # natively, so there is no plugin to install. Remove this file to go back to
 # the default emacs bindings.
 #
-# On ctrl-r: atuin owns history search, not fzf. Atuin initializes in
-# config.fish, which fish sources after conf.d, so it binds ctrl-r to
-# _atuin_search last and wins. fzf still handles ctrl-t for files and alt-c for
-# directories, and `fzf-key-bindings` stays available if you want fzf on ctrl-r
-# instead: bind \cr fzf-history-widget will override atuin.
+# On ctrl-r: fzf owns history search. 10-fzf.fish sources the fzf bindings
+# before this preset loads, and fish keeps user bindings ahead of preset ones,
+# so the vi preset's ctrl-r redo does not take it back.
 #
 # fish has no configurable maximum history size. Its history file is capped
 # internally, so there is nothing to set here to match the zsh HISTSIZE of
-# 100000. Atuin is the history layer and is where search happens.
+# 100000. fzf is the history layer and is where search happens.
 if status is-interactive
     fish_vi_key_bindings
 end

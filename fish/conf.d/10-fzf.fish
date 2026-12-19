@@ -1,11 +1,10 @@
 # fzf keybindings. `fzf --fish` ships inside the fzf binary and honours the same
 # FZF_* variables as the zsh setup, so the tuned previews carry over unchanged.
 #
-# Numbered 10- so it loads before atuin in config.fish. That is deliberate: fish
-# sources conf.d before config.fish, and atuin binds ctrl-r on init, so loading
-# fzf first means atuin wins ctrl-r for history search. In the zsh setup the
-# order is reversed (atuin line 26, fzf line 33) and fzf wins. If you would
-# rather have fzf on ctrl-r, rename this to 20-fzf.fish.
+# fzf owns ctrl-r for history search, plus ctrl-t for files and alt-c for
+# directories. 90-keybindings.fish loads the vi preset after this file, and fish
+# keeps user bindings ahead of preset ones, so the vi preset does not take
+# ctrl-r back.
 
 if command -q fzf
     set -gx FZF_DEFAULT_COMMAND "fd --hidden --strip-cwd-prefix --exclude .git"

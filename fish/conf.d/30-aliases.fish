@@ -11,7 +11,7 @@ if status is-interactive
     end
 
     if command -q bat
-        abbr --add --global cat 'bat --theme=ansi'
+        abbr --add --global cat 'bat --theme=gruvbox-dark'
     end
 
     if command -q rg

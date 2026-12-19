@@ -9,16 +9,11 @@ if test -d "$HOME/.local/bin"
     fish_add_path --global "$HOME/.local/bin"
 end
 
-set -gx BAT_THEME ansi
+set -gx BAT_THEME gruvbox-dark
 
 if status is-interactive
     if set -q FISH_STARTUP_TIMER
         set -g __fish_startup_start (date +%s%N | cut -c1-13)
-    end
-
-    # Atuin shell history
-    if command -q atuin
-        atuin init fish | source
     end
 
     # Mise dev tools, including Rust

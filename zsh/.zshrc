@@ -1,6 +1,6 @@
 # =======================================
 # Clean .zshrc — Powerlevel10k (no Oh My Zsh)
-# + atuin, zoxide, fzf, mise, direnv
+# + zoxide, fzf, mise, direnv
 # =======================================
 
 # 1️⃣ PATH (deduplicated)
@@ -21,42 +21,37 @@ fi
 source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-# 4️⃣ Atuin — shell history sync + better Ctrl+r
-if command -v atuin &>/dev/null; then
-  eval "$(atuin init zsh)"
-fi
-
-# 5️⃣ Zoxide — smarter cd
+# 4️⃣ Zoxide — smarter cd
 eval "$(zoxide init zsh)"
 
-# 6️⃣ FZF — keybindings (Ctrl+r history, Ctrl+t files, Alt+c dirs)
+# 5️⃣ FZF — keybindings (Ctrl+r history, Ctrl+t files, Alt+c dirs)
 eval "$(fzf --zsh)"
 
-# 7️⃣ Direnv — per-project env
+# 6️⃣ Direnv — per-project env
 command -v direnv &>/dev/null && eval "$(direnv hook zsh)"
 
-# 8️⃣ Mise — version manager (shims before Homebrew)
+# 7️⃣ Mise — version manager (shims before Homebrew)
 export PATH="$HOME/.local/share/mise/shims:$PATH"
 
-# 9️⃣ Zsh plugins (Homebrew-native, no omz)
+# 8️⃣ Zsh plugins (Homebrew-native, no omz)
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 source /opt/homebrew/opt/zsh-vi-mode/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh
 
-# 🔟 History
+# 9️⃣ History
 HISTSIZE=100000
 SAVEHIST=100000
 setopt SHARE_HISTORY APPEND_HISTORY HIST_IGNORE_ALL_DUPS HIST_FIND_NO_DUPS
 
-# 1️⃣1️⃣ Completion
+# 🔟 Completion
 autoload -Uz compinit && compinit
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 
-# 1️⃣2️⃣ Aliases
+# 1️⃣1️⃣ Aliases
 alias ll="eza --long --all --icons=always --group-directories-first"
 alias ls="eza --icons=always"
-alias cat="bat --theme=ansi"
+alias cat="bat --theme=gruvbox-dark"
 alias grep="rg"
 alias lg="lazygit"
 alias gs="git status"
@@ -81,7 +76,7 @@ alias .config='cd "$HOME/.config"'
 export EZA_COLORS="di=01;34:ln=01;36:ex=01;32:or=31;01:so=00;35:pi=01;33:bd=33;01:cd=33;01:im=01;35:vi=01;35:mu=00;36:lo=00;36:co=01;31:tm=00;90:do=01;34:*.py=01;32:*.js=01;32:*.ts=01;32:*.tsx=01;32:*.jsx=01;32:*.rs=01;32:*.go=01;32:*.rb=01;32:*.java=01;32:*.kt=01;32:*.scala=01;32:*.swift=01;32:*.c=01;32:*.cpp=01;32:*.h=01;32:*.lua=01;32:*.sh=01;32:*.zsh=01;32:*.fish=01;32:*.pl=01;32:*.hs=01;32:*.html=01;34:*.css=01;34:*.scss=01;34:*.sass=01;34:*.less=01;34:*.vue=01;34:*.svelte=01;34:*.astro=01;34:*.json=00;36:*.yaml=00;36:*.yml=00;36:*.toml=00;36:*.xml=00;36:*.ini=00;36:*.conf=00;36:*.env=00;90:*.gitignore=00;90:Makefile=01;33:Dockerfile=01;33:*.mk=01;33:Cargo.toml=01;33:package.json=01;33:go.mod=01;33"
 
 # Bat theme
-export BAT_THEME="ansi"
+export BAT_THEME="gruvbox-dark"
 
 # FZF config
 export FZF_DEFAULT_COMMAND="fd --hidden --strip-cwd-prefix --exclude .git"

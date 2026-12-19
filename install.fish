@@ -101,15 +101,12 @@ function link_home --argument-names name source target
 end
 
 set -l configs \
-    atuin \
     btop \
-    cava \
     fastfetch \
     fish \
     gh \
     ghostty \
     git \
-    herdr \
     karabiner \
     mise \
     mole \
@@ -146,8 +143,8 @@ if $failed
 end
 
 if $check_dependencies
-    set -l required_commands fish mise atuin
-    set -l optional_commands zoxide eza fastfetch aerospace borders ghostty herdr mole spicetify
+    set -l required_commands fish mise
+    set -l optional_commands zoxide eza fastfetch aerospace borders ghostty mole spicetify
 
     for command_name in $required_commands
         if not command -q $command_name
@@ -209,20 +206,6 @@ if $generate_completions
         end
     else
         echo "! mise not found, skipping Mise completions" >&2
-    end
-
-    if command -q atuin
-        set -l output "$TARGET_DIR/fish/completions/atuin.fish"
-        set -l temporary "$output.tmp.$fish_pid"
-        if atuin gen-completions --shell fish > "$temporary"; and test -s "$temporary"
-            mv "$temporary" "$output"
-        else
-            rm -f "$temporary"
-            echo "✗ Could not generate Atuin completions" >&2
-            set failed true
-        end
-    else
-        echo "! atuin not found, skipping Atuin completions" >&2
     end
 end
 

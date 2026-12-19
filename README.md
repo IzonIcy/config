@@ -16,24 +16,29 @@ exec fish
 | Tool          | Config Location            | Purpose                                             |
 | ------------- | -------------------------- | --------------------------------------------------- |
 | **aerospace** | `aerospace/aerospace.toml` | Tiling window manager and workspace bindings        |
-| **atuin**     | `atuin/`                   | Shell history                                       |
 | **btop**      | `btop/`                    | System monitor and themes                           |
-| **cava**      | `cava/`                    | Audio visualizer and GLSL shaders                   |
 | **fastfetch** | `fastfetch/`               | Shell greeting and system summary                   |
 | **git**       | `git/`                     | Aliases, delta diff, signed commits, global ignores |
 | **gh**        | `gh/config.yml`            | GitHub CLI preferences and aliases                  |
-| **herdr**     | `herdr/`                   | Terminal workspace manager and plugins              |
 | **karabiner** | `karabiner/karabiner.json` | Key remapping (Caps Lock as Esc / Ctrl)             |
-| **ghostty**   | `ghostty/config`           | Terminal (default colors, ligatures, splits)        |
+| **ghostty**   | `ghostty/config`           | Terminal (Gruvbox Dark, ligatures, splits)          |
 | **macos**     | `macos/defaults.sh`        | System defaults applied by `--apply-defaults`       |
 | **mole**      | `mole/`                    | Cleanup lists                                       |
 | **opencode**  | `opencode/`                | Agent, skill, MCP, and formatter configuration      |
 | **raycast**   | `raycast/`                 | Raycast scripts and the endpoint example            |
 | **spicetify** | `spicetify/`               | Spotify themes and extensions                       |
-| **fish**      | `fish/config.fish`         | Shell (atuin, zoxide, eza, mise, abbreviations)     |
+| **fish**      | `fish/config.fish`         | Shell (zoxide, eza, mise, abbreviations)            |
 | **mise**      | `mise/config.toml`         | Tool versions (node, bun, rust, python)             |
 | **nvim**      | `nvim/`                    | Separately owned Neovim configuration               |
-| **zsh**       | `zsh/.zshrc`               | Login shell (p10k, fzf, atuin, zoxide, mise)        |
+| **zsh**       | `zsh/.zshrc`               | Login shell (p10k, fzf, zoxide, mise)               |
+
+## Theme
+
+Every app that takes a theme is set to Gruvbox Dark, using the standard palette
+from [morhetz/gruvbox](https://github.com/morhetz/gruvbox): ghostty, btop,
+fastfetch, spicetify, nvim, opencode, delta, and bat. Tools that draw with
+terminal colors, such as eza, fzf, and the fish prompt, pick up the same palette
+from Ghostty.
 
 ## Requirements
 
@@ -43,7 +48,6 @@ exec fish
 - [ghostty](https://ghostty.org/) — terminal
 - [AeroSpace](https://github.com/nikitabobko/AeroSpace) — window manager
 - [Karabiner-Elements](https://karabiner.pqrs.org/) — key remapping
-- [atuin](https://atuin.sh/) — shell history
 - [zoxide](https://github.com/ajeetdsouza/zoxide) — directory jumping
 - [eza](https://github.com/eza-community/eza) — modern ls
 - [neovim](https://neovim.io/) — editor
@@ -51,7 +55,7 @@ exec fish
 Install via Homebrew:
 
 ```bash
-brew install mise fish zsh ghostty atuin zoxide eza neovim
+brew install mise fish zsh ghostty zoxide eza neovim
 ```
 
 ## Post-Install
@@ -115,13 +119,14 @@ generated completions are not source configuration.
 ## Two Shells
 
 zsh is the login shell and holds the Powerlevel10k prompt, fzf keybindings,
-atuin, zoxide, and mise. fish is configured in `fish/config.fish` plus four
+zoxide, and mise. fish is configured in `fish/config.fish` plus four
 modules in `fish/conf.d/`, and is what `exec fish` gives you.
 
 fish sources `conf.d` before `config.fish`, so the numbering on the modules
 controls load order. `90-keybindings.fish` is last on purpose: the vi preset
-owns the final binding state that way. atuin initializes in `config.fish` and so
-takes ctrl-r; fzf keeps ctrl-t for files and alt-c for directories.
+owns the final binding state that way. fzf keeps ctrl-r for history, ctrl-t for
+files, and alt-c for directories, and fish keeps those user bindings ahead of
+the vi preset.
 
 Aliases live in `conf.d/30-aliases.fish` as `abbr` rather than `alias`, because
 fish aliases cannot contain spaces in the expansion.
